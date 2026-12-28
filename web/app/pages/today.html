@@ -1,0 +1,56 @@
+<header class="head">
+  <div><h1>{{date}}</h1><p>{{summary}}</p></div>
+  <div class="menu"><button type="button" class="button primary" aria-expanded="{{addOpen}}" on-click="{{toggleAdd}}"><x-icon name="plus"></x-icon>Add</button>
+    <x-if test="{{adding}}"><div class="menu-list"><x-for each="{{kinds}}" as="k"><button type="button" on-click="{{k.add}}">{{k.name}}</button></x-for></div></x-if>
+  </div>
+</header>
+
+<section class="week" aria-label="This week">
+  <x-for each="{{week}}" as="d"><div class="{{d.className}}"><h2><span>{{d.weekday}}</span> {{d.number}}</h2>
+    <x-for each="{{d.events}}" as="e"><button type="button" class="event" data-side="{{e.side}}" title="{{e.hint}}" on-click="{{e.open}}"><time>{{e.time}}</time><span>{{e.title}}</span></button></x-for>
+    <x-if test="{{d.empty}}"><p class="none">Free</p></x-if>
+  </div></x-for>
+</section>
+
+<div class="split">
+  <section class="panel" aria-labelledby="t-focus">
+    <div class="title"><h2 id="t-focus">Do today</h2><span>{{focusCount}}</span></div>
+    <ul class="checks">
+      <x-for each="{{focus}}" as="t"><li data-key="{{t.id}}"><input type="checkbox" id="{{t.boxId}}" checked="{{t.done}}" on-change="{{t.toggle}}"><label for="{{t.boxId}}" class="{{t.className}}">{{t.title}}</label><x-if test="{{t.whenText}}"><span class="when">{{t.whenText}}</span></x-if><span class="whose" data-side="{{t.side}}" title="{{t.owner}}"></span><button type="button" class="icon-button" aria-label="{{t.editLabel}}" on-click="{{t.open}}"><x-icon name="edit"></x-icon></button></li></x-for>
+    </ul>
+    <x-if test="{{noFocus}}"><p class="empty">Nothing chosen for today. Open a task and switch on "Do it today".</p></x-if>
+    <x-if test="{{late.length}}">
+      <div class="title"><h2>Late</h2><span>{{late.length}}</span></div>
+      <ul class="checks">
+        <x-for each="{{late}}" as="t"><li data-key="{{t.id}}"><input type="checkbox" id="{{t.boxId}}" checked="{{t.done}}" on-change="{{t.toggle}}"><label for="{{t.boxId}}">{{t.title}}</label><span class="when late">{{t.lateText}}</span><span class="whose" data-side="{{t.side}}" title="{{t.owner}}"></span><button type="button" class="icon-button" aria-label="{{t.editLabel}}" on-click="{{t.open}}"><x-icon name="edit"></x-icon></button></li></x-for>
+      </ul>
+    </x-if>
+    <x-if test="{{next.length}}">
+      <div class="title"><h2>Next</h2></div>
+      <ul class="checks">
+        <x-for each="{{next}}" as="t"><li data-key="{{t.id}}"><input type="checkbox" id="{{t.boxId}}" checked="{{t.done}}" on-change="{{t.toggle}}"><label for="{{t.boxId}}">{{t.title}}</label><span class="when">{{t.whenText}}</span><span class="whose" data-side="{{t.side}}" title="{{t.owner}}"></span><button type="button" class="icon-button" aria-label="{{t.editLabel}}" on-click="{{t.open}}"><x-icon name="edit"></x-icon></button></li></x-for>
+      </ul>
+    </x-if>
+    <form class="quick" on-submit="{{saveNote}}"><label for="quick-note">Write it down before you forget</label><div><input id="quick-note" type="text" maxlength="2000" autocomplete="off"><button type="submit" class="button">Keep</button></div></form>
+    <x-if test="{{notes.length}}"><ul class="notes"><x-for each="{{notes}}" as="n"><li data-key="{{n.id}}"><span>{{n.text}}</span><button type="button" class="text-button" on-click="{{n.toTask}}">Make it a task</button><button type="button" class="icon-button" aria-label="{{n.doneLabel}}" on-click="{{n.finish}}"><x-icon name="close"></x-icon></button></li></x-for></ul></x-if>
+  </section>
+
+  <div class="aside">
+    <x-if test="{{proposals.length}}"><section aria-labelledby="t-decide"><div class="title"><h2 id="t-decide">{{decideTitle}}</h2><a href="#/proposals">Decide</a></div>
+      <ul class="plain"><x-for each="{{proposals}}" as="p"><li><strong>{{p.title}}</strong><span>{{p.reason}}</span></li></x-for></ul></section></x-if>
+    <section aria-labelledby="t-money"><div class="title"><h2 id="t-money">{{month}} so far</h2><a href="#/finance">Finance</a></div>
+      <p class="figure">{{net}}</p><p class="under">left. {{income}} came in, {{spent}} went out. {{compare}}</p>
+      <div class="meter" role="img" aria-label="{{spentLabel}}"><i data-style="width: {{spentShare}}%"></i></div></section>
+    <section aria-labelledby="t-goals"><div class="title"><h2 id="t-goals">Goals</h2></div>
+      <ul class="goals"><x-for each="{{goals}}" as="g"><li data-key="{{g.id}}"><button type="button" on-click="{{g.open}}"><span class="whose" data-side="{{g.side}}" title="{{g.owner}}"></span><span class="goal-name">{{g.title}}</span><span class="goal-count">{{g.count}}</span></button><div class="steps" aria-hidden="true"><x-for each="{{g.steps}}" as="s"><i class="{{s}}"></i></x-for></div><button type="button" class="icon-button" aria-label="{{g.plusLabel}}" on-click="{{g.plus}}"><x-icon name="plus"></x-icon></button></li></x-for></ul>
+      <x-if test="{{noGoals}}"><p class="empty">No goals for this week or month. Add one from the button at the top.</p></x-if></section>
+  </div>
+</div>
+
+<div class="halves">
+  <section aria-labelledby="t-projects"><div class="title"><h2 id="t-projects">Projects</h2></div>
+    <ul class="rows"><x-for each="{{projects}}" as="p"><li data-key="{{p.id}}"><button type="button" on-click="{{p.open}}"><span class="whose" data-side="{{p.side}}" title="{{p.owner}}"></span><span class="row-name">{{p.title}}</span><span class="row-side">{{p.area}}</span><span class="tag" data-tone="{{p.tone}}">{{p.state}}</span></button></li></x-for></ul>
+    <x-if test="{{noProjects}}"><p class="empty">No open projects.</p></x-if></section>
+  <section aria-labelledby="t-recent"><div class="title"><h2 id="t-recent">Lately</h2></div>
+    <ul class="log"><x-for each="{{recent}}" as="a"><li><span class="whose" data-side="{{a.side}}"></span><span><b>{{a.who}}</b> {{a.text}}</span><time>{{a.when}}</time></li></x-for></ul></section>
+</div>

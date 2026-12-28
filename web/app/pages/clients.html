@@ -1,0 +1,15 @@
+<header class="head">
+  <div><h1>Clients</h1><p>{{summary}}</p></div>
+  <button type="button" class="button primary" on-click="{{add}}"><x-icon name="plus"></x-icon>Add client</button>
+</header>
+<div class="stages" role="group" aria-label="Filter by stage"><x-for each="{{stages}}" as="s"><button type="button" aria-pressed="{{s.on}}" data-stage="{{s.id}}" on-click="{{s.pick}}"><span>{{s.name}}</span><strong>{{s.count}}</strong><small>{{s.value}}</small></button></x-for></div>
+<section class="panel" aria-labelledby="c-list">
+  <div class="title"><h2 id="c-list">{{listTitle}}</h2><span>{{count}}</span></div>
+  <div class="filters"><label class="hidden" for="c-search">Search</label><input id="c-search" type="search" placeholder="Search name or notes" value="{{search}}" on-input="{{setSearch}}"></div>
+  <ul class="clients"><x-for each="{{rows}}" as="c"><li data-key="{{c.id}}">
+    <button type="button" class="client" on-click="{{c.open}}"><strong>{{c.name}}</strong><span>{{c.detail}}</span></button>
+    <span class="client-value">{{c.value}}</span>
+    <label class="hidden" for="{{c.stageId}}">Stage of {{c.name}}</label><select id="{{c.stageId}}" class="tag-select" on-change="{{c.move}}"><x-for each="{{c.options}}" as="o"><option value="{{o.id}}" selected="{{o.on}}">{{o.name}}</option></x-for></select>
+    <time>{{c.updated}}</time></li></x-for></ul>
+  <x-if test="{{noRows}}"><p class="empty">{{emptyText}}</p></x-if>
+</section>

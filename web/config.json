@@ -1,0 +1,8 @@
+{
+  "modules": [
+    { "id": "office", "name": "Agent office", "icon": "office", "url": "modules/office/index.html", "theme": { "name": "theme", "light": "day", "dark": "night" }, "about": "Every AI agent has a desk. A red pin means one of them needs a person." },
+    { "id": "brain", "name": "Second brain", "icon": "brain", "url": "modules/second-brain/index.html", "about": "Your notes as a 3D map." },
+    { "id": "shared", "name": "Shared brain", "icon": "shared", "url": "modules/shared-brain/index.html", "partner": true, "about": "Two sets of notes side by side, with bridges where they meet." },
+    { "id": "globe", "name": "Live globe", "icon": "globe", "url": "https://pietrolizziodev.github.io/live-earth-globe/", "about": "Earthquakes, weather and satellite pictures. It loads about 10 MB from the internet, only when you open it." }
+  ]
+}

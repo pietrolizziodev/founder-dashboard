@@ -1,0 +1,20 @@
+<header class="head">
+  <div><h1><span class="whose large" data-side="{{side}}" aria-hidden="true"></span>{{name}}</h1><p>What {{name}} is working on. You can read it. To change something, propose it.</p></div>
+  <button type="button" class="button primary" on-click="{{propose}}"><x-icon name="proposals"></x-icon>Propose something new</button>
+</header>
+<div class="split">
+  <section class="panel" aria-labelledby="w-tasks"><div class="title"><h2 id="w-tasks">Tasks</h2><span>{{taskCount}}</span></div>
+    <ul class="rows"><x-for each="{{tasks}}" as="t"><li data-key="{{t.id}}"><button type="button" on-click="{{t.open}}"><span class="row-name">{{t.title}}</span><span class="{{t.whenClass}}">{{t.when}}</span><span class="go">Propose a change</span></button></li></x-for></ul>
+    <x-if test="{{noTasks}}"><p class="empty">No open tasks.</p></x-if></section>
+  <div class="aside">
+    <section aria-labelledby="w-goals"><div class="title"><h2 id="w-goals">Goals</h2></div>
+      <ul class="goals"><x-for each="{{goals}}" as="g"><li data-key="{{g.id}}"><button type="button" on-click="{{g.open}}"><span class="goal-name">{{g.title}}</span><span class="goal-count">{{g.count}}</span></button><div class="steps" aria-hidden="true"><x-for each="{{g.steps}}" as="s"><i class="{{s}}"></i></x-for></div></li></x-for></ul>
+      <x-if test="{{noGoals}}"><p class="empty">No goals for this week or month.</p></x-if></section>
+    <section aria-labelledby="w-projects"><div class="title"><h2 id="w-projects">Projects</h2></div>
+      <ul class="rows"><x-for each="{{projects}}" as="p"><li data-key="{{p.id}}"><button type="button" on-click="{{p.open}}"><span class="row-name">{{p.title}}</span><span class="tag" data-tone="{{p.tone}}">{{p.state}}</span></button></li></x-for></ul>
+      <x-if test="{{noProjects}}"><p class="empty">No open projects.</p></x-if></section>
+    <section aria-labelledby="w-week"><div class="title"><h2 id="w-week">Coming up</h2></div>
+      <ul class="plain"><x-for each="{{events}}" as="e"><li><strong>{{e.title}}</strong><span>{{e.when}}</span></li></x-for></ul>
+      <x-if test="{{noEvents}}"><p class="empty">Nothing planned.</p></x-if></section>
+  </div>
+</div>

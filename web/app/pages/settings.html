@@ -1,0 +1,28 @@
+<header class="head"><div><h1>Settings</h1></div></header>
+<div class="settings">
+  <section aria-labelledby="s-company"><h2 id="s-company">Company</h2><p>Both partners see these.</p>
+    <form class="fields" on-submit="{{saveCompany}}"><div class="field half"><label for="s-name">Name</label><input id="s-name" type="text" maxlength="80" value="{{company}}" autocomplete="off"></div>
+      <div class="field half"><label for="s-currency">Currency</label><select id="s-currency"><x-for each="{{currencies}}" as="c"><option value="{{c.id}}" selected="{{c.on}}">{{c.id}}</option></x-for></select></div>
+      <p class="form-note">Changing the currency changes the symbol. Amounts are not converted.</p>
+      <div><button type="submit" class="button">Save company</button></div></form></section>
+
+  <section aria-labelledby="s-look"><h2 id="s-look">Look</h2><p>Only for this browser.</p>
+    <div class="fields"><div class="field half"><span class="label">Colors</span><div class="segments" role="group" aria-label="Colors"><x-for each="{{themes}}" as="t"><button type="button" aria-pressed="{{t.on}}" on-click="{{t.pick}}">{{t.name}}</button></x-for></div></div>
+      <div class="field half"><label for="s-locale">Dates and numbers</label><select id="s-locale" on-change="{{setLocale}}"><x-for each="{{locales}}" as="l"><option value="{{l.id}}" selected="{{l.on}}">{{l.name}}</option></x-for></select></div></div></section>
+
+  <section aria-labelledby="s-modules"><h2 id="s-modules">Modules</h2><p>Switch off what you do not use. A module loads only when you open it.</p>
+    <ul class="switches"><x-for each="{{modules}}" as="m"><li><label for="{{m.inputId}}"><strong>{{m.name}}</strong><span>{{m.about}}</span></label><input type="checkbox" class="switch" id="{{m.inputId}}" checked="{{m.on}}" on-change="{{m.toggle}}"></li></x-for></ul>
+    <p>To add your own page, put its address in <code>config.json</code>.</p></section>
+
+  <section aria-labelledby="s-people"><h2 id="s-people">People</h2><p>{{peopleText}}</p>
+    <x-if test="{{canWorkAlone}}"><ul class="switches"><li><label for="s-partner"><strong>I work with a partner</strong><span>Switch it off to hide the partner page and proposals. Nothing is deleted.</span></label><input type="checkbox" class="switch" id="s-partner" checked="{{withPartner}}" on-change="{{togglePartner}}"></li></ul></x-if>
+    <x-if test="{{canInvite}}"><form class="fields" on-submit="{{invite}}"><div class="field half"><label for="i-name">Partner's name</label><input id="i-name" type="text" maxlength="60" autocomplete="off"></div><div class="field half"><label for="i-email">Email</label><input id="i-email" type="email" autocomplete="off"></div><div class="field half"><label for="i-pass">First password</label><input id="i-pass" type="password" autocomplete="new-password"></div><p class="form-note">At least 10 characters. Give it to your partner yourself: no email is sent.</p><div><button type="submit" class="button">Add partner</button></div></form></x-if>
+    <x-if test="{{hasAccount}}"><form class="fields" on-submit="{{changePassword}}"><div class="field half"><label for="a-old">Current password</label><input id="a-old" type="password" autocomplete="current-password"></div><div class="field half"><label for="a-new">New password</label><input id="a-new" type="password" autocomplete="new-password"></div><div><button type="submit" class="button">Change password</button> <button type="button" class="button quiet" on-click="{{signOut}}">Sign out</button></div></form></x-if></section>
+
+  <section aria-labelledby="s-data"><h2 id="s-data">Your data</h2><p>Bring a CSV from your bank, a spreadsheet or a CRM. You see what was read before anything is saved.</p>
+    <div class="buttons"><label class="button" for="csv-transactions">Import transactions</label><input class="hidden" id="csv-transactions" type="file" accept=".csv,.txt,text/csv" on-change="{{importTransactions}}"><label class="button" for="csv-clients">Import clients</label><input class="hidden" id="csv-clients" type="file" accept=".csv,.txt,text/csv" on-change="{{importClients}}"></div>
+    <x-if test="{{preview}}"><div class="panel preview" role="status"><h3>{{preview.title}}</h3><x-if test="{{preview.warning}}"><p class="form-problem">{{preview.warning}}</p></x-if>
+      <x-if test="{{preview.rows.length}}"><div class="scroll"><table class="list"><tbody><x-for each="{{preview.rows}}" as="r"><tr><td class="date">{{r.first}}</td><td>{{r.second}}</td><td class="number">{{r.third}}</td></tr></x-for></tbody></table></div></x-if>
+      <div class="buttons"><button type="button" class="button" on-click="{{preview.cancel}}">Cancel</button><x-if test="{{preview.canSave}}"><button type="button" class="button primary" on-click="{{preview.save}}">{{preview.saveText}}</button></x-if></div></div></x-if>
+    <div class="buttons"><button type="button" class="button" on-click="{{exportAll}}">Download everything</button><button type="button" class="button" on-click="{{exportTransactions}}">Transactions as CSV</button><x-if test="{{demo}}"><button type="button" class="button quiet danger" on-click="{{reset}}">{{resetText}}</button></x-if></div></section>
+</div>

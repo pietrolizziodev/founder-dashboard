@@ -1,0 +1,21 @@
+<aside class="side" aria-label="Main menu">
+  <a class="brand" href="#/today"><span class="whose" data-side="ab" aria-hidden="true"></span><strong>{{company}}</strong></a>
+  <nav aria-label="Pages">
+    <x-for each="{{main}}" as="l"><a class="link" href="{{l.href}}" aria-current="{{l.current}}"><x-icon name="{{l.icon}}"></x-icon><span>{{l.name}}</span><x-if test="{{l.count}}"><b class="count">{{l.count}}<span class="hidden"> to decide</span></b></x-if></a></x-for>
+    <x-if test="{{partnerLink}}"><a class="link" href="{{partnerLink.href}}" aria-current="{{partnerLink.current}}"><span class="whose" data-side="{{partnerLink.side}}" aria-hidden="true"></span><span>{{partnerLink.name}}</span></a></x-if>
+  </nav>
+  <x-if test="{{hasModules}}">
+    <nav aria-label="Modules"><h2>Modules</h2>
+      <x-for each="{{modules}}" as="l"><a class="link" href="{{l.href}}" aria-current="{{l.current}}"><x-icon name="{{l.icon}}"></x-icon><span>{{l.name}}</span></a></x-for>
+    </nav>
+  </x-if>
+  <div class="side-end">
+    <a class="link" href="{{settings.href}}" aria-current="{{settings.current}}"><x-icon name="settings"></x-icon><span>Settings</span></a>
+    <div class="who"><span class="whose" data-side="{{side}}" aria-hidden="true"></span><span>{{me}}</span><x-if test="{{other}}"><button type="button" class="text-button" on-click="{{switchPerson}}">Look as {{other}}</button></x-if></div>
+    <x-if test="{{demo}}"><p class="demo-note">Demo with invented data. Changes stay in this browser.</p></x-if>
+  </div>
+</aside>
+<nav class="tabs" aria-label="Pages">
+  <x-for each="{{main}}" as="l"><a href="{{l.href}}" aria-current="{{l.current}}"><x-icon name="{{l.icon}}"></x-icon><span>{{l.name}}</span><x-if test="{{l.count}}"><b class="count">{{l.count}}</b></x-if></a></x-for>
+  <button type="button" on-click="{{more}}" aria-expanded="{{moreOpen}}"><x-icon name="more"></x-icon><span>More</span></button>
+</nav>

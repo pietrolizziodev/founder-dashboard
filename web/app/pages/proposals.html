@@ -1,0 +1,22 @@
+<header class="head">
+  <div><h1>Proposals</h1><p>You change your own things and the shared ones. For everything else you ask, and {{partner}} decides.</p></div>
+  <a class="button" href="#/partner">Look at {{partner}}'s things</a>
+</header>
+<section aria-labelledby="p-in"><div class="title"><h2 id="p-in">For you to decide</h2></div>
+  <x-for each="{{incoming}}" as="p"><article class="panel proposal" data-key="{{p.id}}">
+    <div class="title"><h3>{{p.title}}</h3><time>{{p.when}}</time></div>
+    <x-if test="{{p.reason}}"><blockquote>{{p.reason}}</blockquote></x-if>
+    <table class="diff"><thead><tr><th scope="col">Detail</th><th scope="col">Now</th><th scope="col">After</th></tr></thead><tbody><x-for each="{{p.lines}}" as="l"><tr><th scope="row">{{l.name}}</th><td>{{l.before}}</td><td><ins>{{l.after}}</ins></td></tr></x-for></tbody></table>
+    <x-if test="{{p.gone}}"><p class="empty">This item no longer exists, so accepting has no effect.</p></x-if>
+    <div class="decide"><label class="hidden" for="{{p.noteId}}">A note for {{partner}}</label><input id="{{p.noteId}}" type="text" maxlength="500" placeholder="{{p.notePlaceholder}}" autocomplete="off"><button type="button" class="button" on-click="{{p.decline}}">Decline</button><button type="button" class="button primary" on-click="{{p.accept}}">Accept</button></div>
+  </article></x-for>
+  <x-if test="{{noIncoming}}"><p class="empty">Nothing is waiting for you.</p></x-if>
+</section>
+<div class="halves">
+  <section aria-labelledby="p-out"><div class="title"><h2 id="p-out">Already decided or waiting for {{partner}}</h2></div>
+    <ul class="rows"><x-for each="{{others}}" as="p"><li data-key="{{p.id}}"><div><span class="whose" data-side="{{p.side}}" title="{{p.from}}"></span><span class="row-name">{{p.title}}<x-if test="{{p.note}}"><small>{{p.note}}</small></x-if></span><span class="tag" data-tone="{{p.tone}}">{{p.state}}</span></div></li></x-for></ul>
+    <x-if test="{{noOthers}}"><p class="empty">No proposals sent yet.</p></x-if></section>
+  <section aria-labelledby="p-log"><div class="title"><h2 id="p-log">Every change</h2></div>
+    <ul class="log"><x-for each="{{log}}" as="a"><li><span class="whose" data-side="{{a.side}}"></span><span><b>{{a.who}}</b> {{a.text}}</span><time>{{a.when}}</time></li></x-for></ul>
+    <x-if test="{{moreLog}}"><button type="button" class="button" on-click="{{showLog}}">Show more</button></x-if></section>
+</div>

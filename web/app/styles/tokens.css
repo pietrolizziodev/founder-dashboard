@@ -1,0 +1,25 @@
+/* Every color, size and font of the dashboard. Change them here and the whole interface follows. */
+@font-face { font-family: "Geist"; src: url("../../fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #f7f7f9; --surface: #ffffff; --sunken: #efeff3; --line: #e3e3ea; --line-strong: #8a8a9e;
+  --ink: #17171f; --ink-2: #55556a; --ink-3: #6b6b80;
+  --accent: #4a4cc2; --accent-hover: #3d3fa8; --on-accent: #ffffff; --accent-soft: #ebebfa; --accent-ink: #3a3ca0;
+  /* The two founders. A color belongs to a person, never to "whoever is looking". */
+  --person-a: #4a4cc2; --person-b: #0d9488;
+  --good: #1d7348; --good-soft: #e3f3ea; --warn: #975400; --warn-soft: #fbf0e0; --bad: #bf3029; --bad-soft: #fbe8e7;
+  --bar-in: var(--accent); --bar-out: #b9b9c8;
+  --shadow: 0 12px 32px rgba(23,23,31,.14), 0 2px 6px rgba(23,23,31,.08);
+  --font: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --radius: 12px; --radius-s: 8px;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #111114; --surface: #18181d; --sunken: #212128; --line: #2a2a32; --line-strong: #686878;
+  --ink: #ececf1; --ink-2: #a5a5b4; --ink-3: #8f8fa0;
+  --accent: #8d8ef2; --accent-hover: #a5a6f6; --on-accent: #14143a; --accent-soft: #25254a; --accent-ink: #bcbdfa;
+  --person-a: #8d8ef2; --person-b: #2fa899;
+  --good: #4cc38a; --good-soft: #15291f; --warn: #eda24a; --warn-soft: #2e2212; --bad: #f2726b; --bad-soft: #2f1716;
+  --bar-out: #565664;
+  --shadow: 0 12px 32px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4);
+  color-scheme: dark;
+}

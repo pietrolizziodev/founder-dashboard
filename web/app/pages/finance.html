@@ -1,0 +1,33 @@
+<header class="head">
+  <div><h1>Finance</h1><p>Written by hand or imported from your bank. Nothing here moves money.</p></div>
+  <button type="button" class="button primary" on-click="{{add}}"><x-icon name="plus"></x-icon>Add transaction</button>
+</header>
+<div class="segments" role="group" aria-label="Period"><x-for each="{{periods}}" as="p"><button type="button" aria-pressed="{{p.on}}" on-click="{{p.pick}}">{{p.name}}</button></x-for></div>
+
+<section class="money" aria-label="Shared money in this period">
+  <dl>
+    <div class="big"><dt>{{netLabel}}</dt><dd>{{net}}</dd><dd class="under">{{compare}}</dd></div>
+    <div><dt>Came in</dt><dd>{{income}}</dd></div>
+    <div><dt>Went out</dt><dd>{{spent}}</dd></div>
+  </dl>
+  <div><h2 class="hidden">The last 12 months</h2><x-node of="{{chart}}"></x-node></div>
+</section>
+
+<div class="halves">
+  <section aria-labelledby="f-who"><div class="title"><h2 id="f-who">Whose money</h2></div>
+    <table class="ledger"><thead><tr><th scope="col">Account</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Left</th></tr></thead>
+      <tbody><x-for each="{{owners}}" as="o"><tr><th scope="row"><span class="whose" data-side="{{o.side}}"></span>{{o.name}}</th><td>{{o.income}}</td><td>{{o.spent}}</td><td><strong>{{o.net}}</strong></td></tr></x-for></tbody></table></section>
+  <section aria-labelledby="f-cat"><div class="title"><h2 id="f-cat">Where it went</h2></div>
+    <ul class="bars"><x-for each="{{categories}}" as="c"><li><span>{{c.name}}</span><span class="track"><i data-style="width: {{c.share}}%"></i></span><span>{{c.amount}}</span></li></x-for></ul>
+    <x-if test="{{noCategories}}"><p class="empty">No expenses in this period.</p></x-if></section>
+</div>
+
+<section class="panel" aria-labelledby="f-list">
+  <div class="title"><h2 id="f-list">Transactions</h2><span>{{count}}</span></div>
+  <div class="filters"><label class="hidden" for="f-search">Search</label><input id="f-search" type="search" placeholder="Search description or category" value="{{search}}" on-input="{{setSearch}}">
+    <label class="hidden" for="f-whose">Whose</label><select id="f-whose" on-change="{{setWhose}}"><x-for each="{{whoseOptions}}" as="o"><option value="{{o.id}}" selected="{{o.on}}">{{o.name}}</option></x-for></select></div>
+  <div class="scroll"><table class="list"><thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="wide">Category</th><th scope="col" class="number">Amount</th></tr></thead>
+    <tbody><x-for each="{{rows}}" as="t"><tr data-key="{{t.id}}"><td class="date">{{t.date}}</td><td><button type="button" class="row-button" on-click="{{t.open}}"><span class="whose" data-side="{{t.side}}" title="{{t.owner}}"></span><span>{{t.description}}</span></button><x-if test="{{t.notes}}"><small>{{t.notes}}</small></x-if></td><td class="wide">{{t.category}}</td><td class="{{t.className}}">{{t.amount}}</td></tr></x-for></tbody></table></div>
+  <x-if test="{{noRows}}"><p class="empty">{{emptyText}}</p></x-if>
+  <x-if test="{{hasMore}}"><button type="button" class="button" on-click="{{showMore}}">Show {{moreCount}} more</button></x-if>
+</section>

@@ -1,0 +1,7 @@
+[extend]
+useDefault = true
+
+# The minified PocketBase SDK has "authStore" next to a long expression, which looks like a key. Checked by hand.
+[[allowlists]]
+description = "PocketBase JavaScript SDK"
+paths = ['''^web/vendor/pocketbase\.js$''']

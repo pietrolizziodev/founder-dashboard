@@ -1,0 +1,39 @@
+{
+  "name": "founder-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Money, clients, tasks and proposals for a company run by two people.",
+  "author": "Pietro Lizzio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pietrolizziodev/founder-dashboard.git"
+  },
+  "type": "module",
+  "bin": {
+    "founder-dashboard": "bin/founder-dashboard.mjs"
+  },
+  "files": [
+    "bin",
+    "server",
+    "web",
+    "scripts/serve.mjs",
+    "docs/*.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/founder-dashboard.mjs",
+    "sync": "node scripts/sync-rules.mjs",
+    "test": "npm run test:unit && npm run test:server && npm run test:browser",
+    "test:unit": "node scripts/sync-rules.mjs --check && node --test \"test/unit/*.test.mjs\"",
+    "test:server": "node --test test/server.test.mjs",
+    "test:browser": "node test/browser/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "pocketbase": "0.29.0"
+  }
+}
