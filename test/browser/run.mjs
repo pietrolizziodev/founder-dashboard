@@ -34,6 +34,14 @@ await check('every page opens, in both themes, without scrolling sideways', {}, 
 });
 for (const width of [320, 390, 768, 1024]) {
   await check(`every page fits ${width} pixels`, { ...phone, viewport: { width, height: 800 } }, async (page) => { for (const p of PAGES) { await open(page, p); await page.waitForTimeout(80); await noSideScroll(page, p); } });
+  await check(`the names in a proposal stay whole at ${width} pixels`, { ...phone, viewport: { width, height: 800 } }, async (page) => {
+    await open(page, 'proposals'); await page.waitForSelector('.diff th');
+    const split = await page.evaluate(() => [...document.querySelectorAll('.diff th')].flatMap((cell) => {
+      const text = cell.firstChild, range = document.createRange();
+      return [...text.data.matchAll(/\S+/g)].filter((word) => { range.setStart(text, word.index); range.setEnd(text, word.index + word[0].length); return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1; }).map((word) => word[0]);
+    }));
+    assert.deepEqual(split, []);
+  });
 }
 await check('text is readable: contrast of every visible text, light and dark', {}, async (page) => {
   for (const scheme of ['light', 'dark']) {

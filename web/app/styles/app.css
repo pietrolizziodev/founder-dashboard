@@ -173,7 +173,7 @@ table { width: 100%; border-collapse: collapse; } th { font-weight: 500; text-al
 
 /* ---------- proposals ---------- */
 .proposal + .proposal { margin-top: 16px; } blockquote { padding-left: 14px; border-left: 3px solid var(--line); color: var(--ink-2); margin-bottom: 14px; }
-.diff th, .diff td { padding: 9px 16px 9px 0; vertical-align: baseline; overflow-wrap: anywhere; } .diff thead th { padding-top: 0; } .diff tbody tr { border-top: 1px solid var(--line); } .diff tbody th { width: 110px; color: var(--ink-2); font-weight: 400; } .diff td { width: 45%; color: var(--ink-2); } ins { text-decoration: none; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.diff th, .diff td { padding: 9px 16px 9px 0; vertical-align: baseline; overflow-wrap: anywhere; } .diff th { overflow-wrap: normal; } .diff thead th { padding-top: 0; } .diff tbody tr { border-top: 1px solid var(--line); } .diff tbody th { width: 110px; color: var(--ink-2); font-weight: 400; } .diff td { width: 45%; color: var(--ink-2); } ins { text-decoration: none; font-weight: 500; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .decide { display: flex; gap: 8px; margin-top: 14px; } .decide input { flex: 1; min-width: 0; }
 
 /* ---------- settings ---------- */
